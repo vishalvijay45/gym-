@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends Gym</title>
+    
+    <style>
+        /* General page styling with a new dark background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212; /* Deep dark background */
+            background-image: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Subtle gradient */
+            color: #e0e0e0; /* Light grey text for readability */
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(15, 15, 15, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 5px 10px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background-color: #e63946; /* Signature red */
+        }
+
+        /* Header / Top Photo */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p.subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        header img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+        }
+
+        /* Main Content Sections */
+        section {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #1e1e1e; /* Dark grey cards for sections */
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            color: #ffffff;
+            border-bottom: 3px solid #e63946;
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        /* Lists and Text */
+        ul.features {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul.features li {
+            background: #2b2b2b;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-left: 5px solid #e63946;
+            border-radius: 4px;
+        }
+
+        /* Grid for Gallery and Trainers */
+        .grid-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #2b2b2b;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1 1 30%; /* Responsive sizing */
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .card h3 {
+            color: #e63946;
+            margin-bottom: 5px;
+        }
+
+        /* Testimonials */
+        blockquote {
+            font-style: italic;
+            background-color: #2b2b2b;
+            padding: 20px;
+            border-left: 4px solid #e63946;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        blockquote span {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #e63946;
+        }
+
+        /* Form and Payment Section */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        fieldset {
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #ffffff;
+            background: #1e1e1e;
+            padding: 0 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background-color: #2b2b2b;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e63946;
+        }
+
+        button {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #c1121f;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: #0f0f0f;
+            color: #888;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#details">Details</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#payment">Join Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Top Photo and Header -->
+    <header id="home">
+        <h1>Friends Gym</h1>
+        <p class="subtitle">Push Your Limits. Achieve Greatness.</p>
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop" alt="People working out at Friends Gym">
+    </header>
+
+    <main>
+        <!-- Details Section -->
+        <section id="details">
+            <h2>Why Choose Us?</h2>
+            <p>Welcome to the ultimate fitness destination. At Friends Gym, we combine state-of-the-art facilities with a motivating community atmosphere to help you crush your fitness goals.</p>
+            <ul class="features">
+                <li>💪 Over 10,000 sq. ft. of premium workout space</li>
+                <li>🏋️‍♂️ Olympic-grade free weights and power lifting platforms</li>
+                <li>🏃‍♀️ Advanced cardio theater with personal screens</li>
+                <li>🧘‍♂️ Dedicated studios for Yoga, Pilates, and HIIT</li>
+            </ul>
+        </section>
+
+        <!-- Meet the Trainers Section (NEW) -->
+        <section id="trainers">
+            <h2>Meet Our Expert Trainers</h2>
+            <p>Our certified professionals are here to guide, motivate, and push you to the next level.</p>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Rahul Sharma</h3>
+                    <p><strong>Specialty:</strong> Strength & Conditioning</p>
+                    <p>7+ years helping athletes build raw power and muscle.</p>
+                </div>
+                <div class="card">
+                    <h3>Priya Patel</h3>
+                    <p><strong>Specialty:</strong> Yoga & Flexibility</p>
+                    <p>Focuses on core stability, breathing, and injury prevention.</p>
+                </div>
+                <div class="card">
+                    <h3>Vikram Singh</h3>
+                    <p><strong>Specialty:</strong> Weight Loss & HIIT</p>
+                    <p>High-energy routines guaranteed to burn maximum calories.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section (NEW) -->
+        <section id="testimonials">
+            <h2>Member Success Stories</h2>
+            <blockquote>
+                "Joining Friends Gym was the best decision I made this year. The equipment is always clean, and the community is incredibly supportive!"
+                <span>- Anjali K.</span>
+            </blockquote>
+            <blockquote>
+                "I lost 15kg in 6 months working with Vikram. The trainers here actually care about your progress. Highly recommended!"
+                <span>- Rohan D.</span>
+            </blockquote>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location">
+            <h2>Find Us Here</h2>
+            <p><strong>📍 Address:</strong> 123 Fitness Street, Anna Nagar, Chennai, Tamil Nadu, India</p>
+            <p><strong>🕒 Operating Hours:</strong> Open 24/7 for all premium members.</p>
+            <p><strong>📞 Contact:</strong> +91 98765 43210 | join@friendsgym.com</p>
+            <p><em>Ample free parking available for all members behind the main building.</em></p>
+        </section>
+
+        <!-- Payment Method Section -->
+        <section id="payment">
+            <h2>Secure Your Membership</h2>
+            <p>Ready to start? Select your plan and enter your payment details. You will be automatically redirected to your member dashboard.</p>
+            
+            <form action="payment_success.html" method="GET">
+                <fieldset>
+                    <legend>Choose Your Plan</legend>
+                    <p>
+                        <label>
+                            <input type="radio" name="plan" value="monthly" required> 
+                            <strong>Monthly Flex</strong> - ₹1,500 / month (Cancel anytime)
+                        </label>
+                    </p>
+                    <p>
+                        <label>
+                            <input type="radio" name="plan" value="annual"> 
+                            <strong>Annual Pro</strong> - ₹15,000 / year (Includes 2 free personal training sessions)
+                        </label>
+                    </p>
+                </fieldset>
+
+                <div>
+                    <label for="card"><strong>Credit/Debit Card Number:</strong></label>
+                    <input type="text" id="card" name="card" placeholder="XXXX XXXX XXXX XXXX" required>
+                </div>
+
+                <div>
+                    <label for="name"><strong>Name on Card:</strong></label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <button type="submit">Complete Payment & Join</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Friends Gym | Designed for Greatness</p>
+    </footer>
+
+</body>
+</html>
